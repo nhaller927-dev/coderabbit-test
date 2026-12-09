@@ -1,11 +1,18 @@
 import unittest
 from decimal import Decimal
 from fractions import Fraction
+from typing import Union, get_type_hints
 
 from simple_utils import celsius_to_fahrenheit, count_words, reverse_string
 
 
 class SimpleUtilsTests(unittest.TestCase):
+    def test_temperature_type_hints(self):
+        self.assertEqual(
+            get_type_hints(celsius_to_fahrenheit),
+            {"celsius": Union[int, float, Fraction], "return": Union[float, Fraction]},
+        )
+
     def test_reverse_string(self):
         self.assertEqual(reverse_string("a b!"), "!b a")
         self.assertEqual(reverse_string(""), "")

@@ -1,7 +1,7 @@
 # simple_utils.py - A tiny utility library
 
 from fractions import Fraction
-from typing import overload
+from typing import Union, overload
 
 
 def reverse_string(text: str) -> str:
@@ -26,14 +26,14 @@ def count_words(sentence: str) -> int:
 
 
 @overload
-def celsius_to_fahrenheit(celsius: int | float) -> float: ...
+def celsius_to_fahrenheit(celsius: Union[int, float]) -> float: ...
 
 
 @overload
 def celsius_to_fahrenheit(celsius: Fraction) -> Fraction: ...
 
 
-def celsius_to_fahrenheit(celsius: int | float | Fraction) -> float | Fraction:
+def celsius_to_fahrenheit(celsius: Union[int, float, Fraction]) -> Union[float, Fraction]:
     """Convert a Celsius temperature to Fahrenheit.
 
     Accept int, float, and Fraction values. Booleans are accepted as
